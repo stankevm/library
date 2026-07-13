@@ -3,6 +3,7 @@ name: library
 services:
   db:
     image: postgres:16-alpine
+    restart: unless-stopped
     environment:
       POSTGRES_DB: library
       POSTGRES_USER: library
@@ -19,6 +20,7 @@ services:
 
   app:
     build: .
+    restart: unless-stopped
     # No host port: the `web` (nginx) container proxies to it internally as
     # http://app:8080 over the compose network.
     environment:
@@ -31,6 +33,7 @@ services:
 
   web:
     build: ./frontend
+    restart: unless-stopped
     # Only this container is published. Must be >=1024 and not a port already in
     # use on the shared server. Override with WEB_PORT if 8088 is taken.
     ports:
