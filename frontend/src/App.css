@@ -1,0 +1,296 @@
+:root {
+  --ink: #1f2933;
+  --paper: #fdf6e3;
+  --paper-line: #e8dcc0;
+  --accent: #e8590c;
+  --accent-2: #1c7ed6;
+  --pencil: #52606d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Kalam', 'Comic Sans MS', cursive;
+  color: var(--ink);
+  background-color: var(--paper);
+  /* notebook lines */
+  background-image:
+    linear-gradient(90deg, transparent 62px, #f6b8b8 63px, #f6b8b8 64px, transparent 65px),
+    repeating-linear-gradient(transparent, transparent 31px, var(--paper-line) 31px, var(--paper-line) 32px);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+.app {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 4rem;
+}
+
+h1,
+h2,
+h3 {
+  font-family: 'Gaegu', 'Comic Sans MS', cursive;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  margin: 0;
+}
+
+.app-title {
+  font-size: 3rem;
+  line-height: 1;
+  transform: rotate(-2deg);
+  display: inline-block;
+  margin-bottom: 0.25rem;
+}
+
+.section-title {
+  font-size: 1.6rem;
+  display: inline-block;
+  transform: rotate(-1deg);
+}
+
+.heading-wrap {
+  margin-bottom: 1.25rem;
+}
+
+.rough-box {
+  position: relative;
+}
+
+.rough-box__svg,
+.rough-button .rough-box__svg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.rough-box__inner {
+  position: relative;
+  z-index: 1;
+}
+
+.rough-underline {
+  display: block;
+  line-height: 0;
+  margin-top: -2px;
+}
+
+.card {
+  padding: 1.5rem 1.75rem;
+  margin-bottom: 2rem;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.card:nth-of-type(odd) {
+  transform: rotate(-0.5deg);
+}
+.card:nth-of-type(even) {
+  transform: rotate(0.4deg);
+}
+
+.book-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  align-items: stretch;
+}
+
+.sketch-field {
+  flex: 1 1 140px;
+  min-width: 120px;
+}
+
+.sketch-field.wide {
+  flex: 1 1 100%;
+}
+
+.sketch-input {
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  font-family: 'Kalam', cursive;
+  font-size: 1rem;
+  color: var(--ink);
+  background: transparent;
+  border: none;
+  outline: none;
+}
+
+.sketch-input::placeholder {
+  color: var(--pencil);
+  opacity: 0.7;
+}
+
+.rough-button {
+  position: relative;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 0.55rem 1.4rem;
+  font-family: 'Gaegu', 'Comic Sans MS', cursive;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ink);
+  transition: transform 0.12s ease;
+}
+
+.rough-button__label {
+  position: relative;
+  z-index: 1;
+}
+
+.rough-button:hover {
+  transform: translateY(-2px) rotate(-1deg);
+}
+
+.rough-button:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.rough-button.tiny {
+  padding: 0.25rem 0.75rem;
+  font-size: 0.95rem;
+}
+
+.search-field {
+  flex: none;
+  width: 100%;
+  max-width: 420px;
+  margin-bottom: 1.5rem;
+}
+
+.book-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.book-item {
+  padding: 0.9rem 1.1rem;
+}
+
+.book-item .rough-box__inner {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.book-item:nth-child(3n) {
+  transform: rotate(-0.6deg);
+}
+.book-item:nth-child(3n + 1) {
+  transform: rotate(0.5deg);
+}
+
+.book-bullet {
+  flex: 0 0 auto;
+  line-height: 0;
+}
+
+.book-meta {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.book-title {
+  font-family: 'Gaegu', cursive;
+  font-weight: 700;
+  font-size: 1.3rem;
+}
+
+.book-author {
+  color: var(--pencil);
+  font-size: 1rem;
+}
+
+.book-stats {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.4rem;
+  margin-left: auto;
+  padding-left: 1rem;
+}
+
+.book-tag {
+  font-family: 'Kalam', cursive;
+  font-size: 0.9rem;
+  color: var(--pencil);
+  padding: 0.05rem 0.5rem;
+  border: 1.5px dashed var(--paper-line);
+  border-radius: 10px;
+}
+
+.book-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex: 0 0 auto;
+  margin-top: 0.35rem;
+}
+
+.state-msg {
+  font-size: 1.3rem;
+  font-family: 'Gaegu', cursive;
+  color: var(--pencil);
+}
+
+.state-msg.error {
+  color: var(--accent);
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(31, 41, 51, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 1rem;
+}
+
+.modal-content {
+  position: relative;
+  background: var(--paper);
+  background-image: repeating-linear-gradient(
+    transparent,
+    transparent 31px,
+    var(--paper-line) 31px,
+    var(--paper-line) 32px
+  );
+  padding: 1.75rem 2rem;
+  min-width: 340px;
+  max-width: 90vw;
+  transform: rotate(-1deg);
+}
+
+.modal-content form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.confirm-text {
+  font-family: 'Kalam', cursive;
+  font-size: 1.1rem;
+  color: var(--ink);
+  margin: 0 0 0.5rem;
+  max-width: 32ch;
+}
